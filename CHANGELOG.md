@@ -6,6 +6,9 @@
 
 ### 新增
 
+- Qwen3-ASR/Qwen3-TTS 精确 DGX Spark 运行基线、模型哈希和一键迁移流程。
+- 仓库自有的 Qwen3-ASR FastAPI 服务，移除迁移时对私有 VILab 运行目录的依赖。
+- 五个 systemd user service 模板及全链路迁移验收。
 - 开源项目治理文档、双语项目入口、完整快速开始与配置参考。
 - “创造专注”参赛报告式中英文 README，补充赛事背景、产品动机、典型场景和技术实现边界。
 - GitHub Issue/PR 模板和自动化 CI 检查。

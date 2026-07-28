@@ -171,7 +171,15 @@ flowchart LR
 
 完整的首次安装、服务检查、机器人网络配置和故障排查见
 [快速开始指南](docs/quickstart.md)；所有环境变量见
-[配置参考](docs/configuration.md)。下面给出最短的网关启动路径。
+[配置参考](docs/configuration.md)。从全新 DGX Spark 重建全部服务，直接执行：
+
+```bash
+scripts/bootstrap_dgx_spark.sh --yes
+```
+
+脚本会创建四个隔离环境、下载并校验模型、安装 ASR/TTS/VLM/LLM/网关的
+systemd user service，并执行真实快链路验收。完整边界、离线传输与恢复方式见
+[DGX Spark 迁移指南](docs/migration.md)。下面给出最短的手动网关启动路径。
 
 ### 1. 安装网关
 

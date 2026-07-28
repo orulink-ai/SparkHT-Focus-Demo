@@ -18,7 +18,15 @@
 - 安装并打开 `sdk.control.app` 的 WatcheRobot；
 - Spark 与机器人处于同一局域网。
 
-`WatcheRobot_server` 不是运行依赖。模型权重、第三方模型服务和机器人固件不包含在本仓库中。
+`WatcheRobot_server` 和 `VILab-server` 都不是运行依赖。模型权重和机器人固件不包含在本仓库中；ASR/TTS/VLM 的独立服务入口、精确版本、配置和校验清单已经归档。
+
+全新的 DGX Spark 推荐直接使用[一键迁移指南](migration.md)：
+
+```bash
+scripts/bootstrap_dgx_spark.sh --yes
+```
+
+下面各节保留为逐层安装和故障定位路径。
 
 ## 2. 获取源码与创建环境
 
@@ -100,7 +108,14 @@ ollama pull qwen3:0.6b
 ollama list
 ```
 
-ASR 与 TTS 服务由部署环境提供，本仓库只实现 HTTP 客户端，不包含其模型权重或服务端安装脚本。兼容服务必须满足以下最小契约：
+仓库已经提供独立 Qwen3-ASR 服务、Qwen3-TTS vLLM-Omni 配置、隔离环境版本和 systemd 模板。模型权重仍从公开模型源下载。手动启动命令为：
+
+```bash
+scripts/start_qwen3_asr.sh
+scripts/start_qwen3_tts.sh
+```
+
+两个脚本均在启动前校验模型权重。兼容服务必须满足以下最小契约：
 
 - ASR：`GET /health`；`POST /v1/audio/transcriptions` 接收 `audio.wav` multipart 文件和 `language=zh`，返回 `{"text":"..."}`。
 - TTS：`GET /health`；`POST /v1/audio/speech` 接收 OpenAI 风格 JSON，其中包含 `input`、`model`、`voice`、`language=Chinese`、`response_format=pcm` 和 `stream=true`，响应为 24 kHz、16-bit、单声道 PCM 字节流。

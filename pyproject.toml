@@ -30,6 +30,7 @@ dependencies = [
 
 [project.scripts]
 focus-demo = "focus.runtime:main"
+focus-qwen-asr = "focus.asr_service:main"
 
 
 [project.optional-dependencies]

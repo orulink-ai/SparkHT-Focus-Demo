@@ -1,0 +1,19 @@
+[Unit]
+Description=SparkHT standalone Qwen3-ASR service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=@REPO_DIR@
+Environment=PYTHONPATH=@REPO_DIR@/src
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+ExecStart=@REPO_DIR@/scripts/start_qwen3_asr.sh
+Restart=on-failure
+RestartSec=3
+KillMode=control-group
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

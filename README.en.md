@@ -6,7 +6,7 @@
 
 > Let a desktop robot help you protect a stretch of uninterrupted time.
 
-English | [简体中文](README.md)
+English | [简体中文](README.md) | [DGX Spark migration](docs/migration.md)
 
 Creating Focus is ORULINK's desktop companion for the second NVIDIA DGX Spark Hackathon. Say “start focusing” and the robot quietly accompanies you; when the session ends, it turns low-frequency multimodal observations into restrained, honest feedback. It is designed to reduce screen attention rather than become another screen-bound productivity app.
 

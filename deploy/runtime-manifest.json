@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-07-28T16:40:20+08:00",
+  "purpose": "Rebuild the SparkHT Focus fast and slow model services on NVIDIA DGX Spark without WatcheRobot_server or VILab-server.",
+  "platform": {
+    "device": "NVIDIA DGX Spark",
+    "soc": "GB10",
+    "architecture": "aarch64",
+    "os": "Ubuntu 24.04.4 LTS",
+    "kernel": "6.17.0-1014-nvidia",
+    "nvidia_driver": "580.142",
+    "cuda_toolkit": "13.0.2",
+    "python": "3.12.3",
+    "ollama": "0.31.2"
+  },
+  "services": {
+    "focus_gateway": {
+      "port": 8780,
+      "environment": ".venv",
+      "entrypoint": "focus-demo",
+      "watcherobot": "0.1.0a4"
+    },
+    "qwen_asr": {
+      "port": 8010,
+      "environment": ".asr-venv",
+      "entrypoint": "python -m focus.asr_service",
+      "model": "Qwen/Qwen3-ASR-1.7B",
+      "model_path": ".models/Qwen3-ASR-1.7B",
+      "packages": {
+        "qwen-asr": "0.0.6",
+        "qwen-omni-utils": "0.0.9",
+        "vllm": "0.13.0+cu130",
+        "torch": "2.9.0+cu130",
+        "transformers": "4.57.6",
+        "fastapi": "0.138.2",
+        "uvicorn": "0.49.0"
+      },
+      "runtime": {
+        "gpu_memory_utilization": 0.08,
+        "max_model_len": 2048,
+        "max_num_seqs": 1,
+        "max_new_tokens": 48,
+        "enforce_eager": true
+      },
+      "legacy_observation": {
+        "binary_sha256": "130cc1e06e583e43898f225fd29088d5c2da2f2baccdd188386eac4a290adc62",
+        "note": "The hackathon machine originally used a VILab recovery binary. The repository-owned FastAPI service replaces that private runtime while preserving the HTTP contract and exact Qwen/vLLM settings."
+      }
+    },
+    "qwen_tts": {
+      "port": 8030,
+      "environment": ".tts-venv",
+      "entrypoint": "vllm-omni serve",
+      "model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "model_revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+      "model_path": ".models/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "packages": {
+        "vllm-omni": "0.22.0",
+        "vllm": "0.22.0",
+        "torch": "2.11.0",
+        "transformers": "4.57.6"
+      },
+      "deploy_config": "deploy/qwen3_tts_spark.yaml",
+      "deploy_config_sha256": "2412bb5cfb28f13eab5a5fe61b0205883f75d00b54706b5a824f6d74c4cfa08a"
+    },
+    "step3_vl": {
+      "port": 8040,
+      "environment": ".vllm-venv",
+      "entrypoint": "scripts/start_step3_vllm.sh",
+      "model": "stepfun-ai/Step3-VL-10B-FP8",
+      "model_path": ".models/Step3-VL-10B-FP8",
+      "packages": {
+        "vllm": "0.22.0",
+        "torch": "2.11.0",
+        "transformers": "4.57.6"
+      }
+    },
+    "ollama": {
+      "port": 11434,
+      "model": "qwen3:0.6b"
+    }
+  },
+  "integrity_files": {
+    "qwen_asr": "deploy/models/qwen3-asr-1.7b.sha256",
+    "qwen_tts": "deploy/models/qwen3-tts-0.6b.sha256",
+    "step3_vl": "scripts/step3-vl-10b-fp8.sha256"
+  },
+  "observed_pip_freeze": {
+    "focus_gateway": {
+      "package_count": 39,
+      "sha256": "09ca6e1312cdc6afd7f7bd4edce76f482653d34060b4fed3f7d571210b6e47e1"
+    },
+    "qwen_asr": {
+      "package_count": 188,
+      "sha256": "da481a8a854c6d14907737c293fa829403bdeb247c43c39ab85705a5c42df6af"
+    },
+    "qwen_tts": {
+      "package_count": 223,
+      "sha256": "abfae748047ada291507480d179c2e6d4c33e36a3c915669994a004ce047210a"
+    },
+    "step3_vl": {
+      "package_count": 190,
+      "sha256": "5db02a7e5c63fbd5863f7219567a37465e21286a1a4ac712931a0ae1fccbe68e"
+    }
+  }
+}

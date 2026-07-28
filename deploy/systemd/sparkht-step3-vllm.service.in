@@ -1,0 +1,18 @@
+[Unit]
+Description=SparkHT Step3-VL vLLM service
+Wants=network-online.target
+After=network-online.target sparkht-qwen-tts.service
+
+[Service]
+Type=simple
+WorkingDirectory=@REPO_DIR@
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+ExecStart=@REPO_DIR@/scripts/start_step3_vllm.sh
+Restart=on-failure
+RestartSec=3
+KillMode=control-group
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target

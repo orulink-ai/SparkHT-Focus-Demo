@@ -1,5 +1,7 @@
 .venv/
 .vllm-venv/
+.asr-venv/
+.tts-venv/
 .models/
 .pytest_cache/
 .ruff_cache/
